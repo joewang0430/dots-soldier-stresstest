@@ -42,7 +42,10 @@ public partial struct SpawnerSystem : ISystem
         // 说明：SpawnerSystem 只允许做结构性变更（创建实体）
         // 并且必须只运行一次：生成完后移除 Spawner 组件
 
+        // “把那个唯一的、带着 Spawner 组件的实体的 ID 给我。” —— 我们需要它，以便稍后删除它身上的组件。
         var spawnerEntity = SystemAPI.GetSingletonEntity<Spawner>();
+
+        // “把那份 数据（Count, Prefab...）拷贝一份给我。” —— 我们需要读里面的配置。
         var spawner = SystemAPI.GetSingleton<Spawner>();
 
         // 防御：Prefab 为空就不生成（避免报错）
